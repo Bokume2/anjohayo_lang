@@ -8,6 +8,10 @@
 ラムダ計算ならぬλ(ｽﾋﾟｷ)計算を行う、ホバホバしい関数型プログラミング言語です。  
 言語名は[Unlambda](http://www.madore.org/~david/programs/unlambda/)にインスピレーションを受け、言語仕様は[Grass](https://web.archive.org/web/20241214191045/http://www.blue.sky.or.jp/grass/doc_ja.html)言語を参考にしています。  
 
+## Disclaimer
+この作品は[『トリッカル・もちもちほっぺ大作戦』二次創作ガイドライン](https://trickcal.biligames.com/news/jp/?news_detail_id=181782100307091368#news_detail_id=181782100307091368)に則って公開された二次創作作品です。  
+『トリッカル・もちもちほっぺ大作戦』公式、Epid Gamesおよびbilibiliとは一切関係ありません。  
+
 ## Requirements
 実行にはRubyが必要です。  
 
@@ -52,6 +56,12 @@ Grass言語の仕様を一部改変した方言となります。
 
 ## Special Thanks
 λ(ｽﾋﾟｷ)計算のアイディアの原型となった[こちらの投稿](https://mastodon.compositecomputer.club/@0m1koshi_morganoshi/115840111981705345)および[こちらの投稿](https://mastodon.compositecomputer.club/@Snow/115840131981807401)と、投稿者のお2人に多大なる感謝を送ります。  
+
+## License
+このソフトウェアはMIT Licenseの下に配布されています。  
+原則として、営利・非営利問わず、特段の許諾や表示なしに複製、改変を行って構いません。  
+ただし、本作品が二次創作作品であることをよくご理解ください。『トリッカル・もちもちほっぺ大作戦』のリソースに関する部分が完全に削除されるような改変を行わない場合、[二次創作ガイドライン](https://trickcal.biligames.com/news/jp/?news_detail_id=181782100307091368#news_detail_id=181782100307091368)に違反するような利用については、MIT Licenseの内容に関わらず認めないものとします。良識ある利用を心掛けましょう。  
+MIT Licenseについて、詳しくは[ライセンス表示](./LICENSE)や[https://www.tldrlegal.com/license/mit-license](https://www.tldrlegal.com/license/mit-license)などを参照して下さい。  
 
 ## About PoC Branch
 本リポジトリの[poc-202612](https://github.com/Bokume2/anjohayo_lang/tree/poc-202612)ブランチで公開されているコードは、部活動内創作イベント「More Than Creates 2026」への提出のためのPoC(概念実証)です。  
