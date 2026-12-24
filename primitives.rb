@@ -1,10 +1,10 @@
 require_relative "closure"
 
 module AnJohayoLang
-  class Constant < Closure
+  class Character < Closure
     def initialize(value)
       super(proc do |stack|
-        if stack[-1].is_a?(Constant) && stack[-1].value == value
+        if stack[-1].is_a?(Character) && stack[-1].value == value
           Closure.new(proc do |stack|
             stack.pop
           end, 2, [])
@@ -25,18 +25,19 @@ module AnJohayoLang
     input = $stdio.read(1)
     next stack.pop if input.nil?
     value = input.ord
-    Constant.new(value)
+    Character.new(value)
   end, 1, [])
 
-  S = Constant.new(83)
+  S = Character.new(83)
 
   SUCC = Closure.new(proc do |stack|
+    raise "文字じゃない関数の次の文字は取れﾇﾝﾃﾞ" unless stack[-1].is_a?(Character)
     value = (stack[-1].value + 1) % 256
-    Constant.new(value)
+    Character.new(value)
   end, 1, [])
 
   OUT = Closure.new(proc do |stack|
-    raise "文字以外を出力しようとするのはｱﾝﾁｮﾜﾖ" unless stack[-1].is_a?(Constant)
+    raise "文字以外を出力しようとするのはｱﾝﾁｮﾜﾖ" unless stack[-1].is_a?(Character)
     $stdout.write([stack[-1].value].pack("C*"))
     stack.pop
   end, 1, [])
