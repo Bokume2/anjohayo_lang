@@ -3,7 +3,7 @@ require_relative "closure"
 module AnJohayoLang
   class Constant < Closure
     def initialize(value)
-      super(proc {|stack|
+      super(proc do |stack|
         if stack[-1].is_a?(Constant) && stack[-1].value == value
           Closure.new(proc do |stack|
             stack.pop
@@ -14,7 +14,7 @@ module AnJohayoLang
             stack.pop
           end, 2, [])
         end
-      }, 1, [])
+      end, 1, [])
       @value = value
     end
 
