@@ -4,7 +4,7 @@ module AnJohayoLang
   class Constant < Closure
     def initialize(value)
       super(proc {|stack|
-        if stack[-1].value == value
+        if stack[-1].is_a?(Constant) && stack[-1].value == value
           Closure.new(proc do |stack|
             stack.pop
           end, 2, [])
@@ -36,6 +36,7 @@ module AnJohayoLang
   end, 1, [])
 
   OUT = Closure.new(proc do |stack|
+    raise "文字以外を出力しようとするのはｱﾝﾁｮﾜﾖ" unless stack[-1].is_a?(Constant)
     $stdout.write([stack[-1].value].pack("C*"))
     stack.pop
   end, 1, [])
